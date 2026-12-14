@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1150" width="1000" height="1150" font-family="Arial,sans-serif"><rect width="100%" height="100%" fill="#f6f9fc"/>
+<text x="65" y="41" font-size="19" fill="#123455" text-anchor="start">IMPULSE CEC    /    HDMI Type A    +    USB-C                                     A5   •   DESIGN REVIEW</text>
+<rect x="70" y="108" width="185" height="480" rx="6" fill="#e6f0fa" stroke="#123455"/>
+<text x="70" y="96" font-size="16" fill="#123455" text-anchor="start">J1  /  HDMI_HOST</text>
+<text x="247" y="125" font-size="14" fill="#123455" text-anchor="end">D2+</text>
+<text x="272" y="117" font-size="10" fill="#123455" text-anchor="end">1</text>
+<path d="M275 120 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="149" font-size="14" fill="#123455" text-anchor="end">Shield2</text>
+<text x="272" y="141" font-size="10" fill="#123455" text-anchor="end">2</text>
+<path d="M275 144 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="173" font-size="14" fill="#123455" text-anchor="end">D2-</text>
+<text x="272" y="165" font-size="10" fill="#123455" text-anchor="end">3</text>
+<path d="M275 168 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="197" font-size="14" fill="#123455" text-anchor="end">D1+</text>
+<text x="272" y="189" font-size="10" fill="#123455" text-anchor="end">4</text>
+<path d="M275 192 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="221" font-size="14" fill="#123455" text-anchor="end">Shield1</text>
+<text x="272" y="213" font-size="10" fill="#123455" text-anchor="end">5</text>
+<path d="M275 216 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="245" font-size="14" fill="#123455" text-anchor="end">D1-</text>
+<text x="272" y="237" font-size="10" fill="#123455" text-anchor="end">6</text>
+<path d="M275 240 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="269" font-size="14" fill="#123455" text-anchor="end">D0+</text>
+<text x="272" y="261" font-size="10" fill="#123455" text-anchor="end">7</text>
+<path d="M275 264 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="293" font-size="14" fill="#123455" text-anchor="end">Shield0</text>
+<text x="272" y="285" font-size="10" fill="#123455" text-anchor="end">8</text>
+<path d="M275 288 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="317" font-size="14" fill="#123455" text-anchor="end">D0-</text>
+<text x="272" y="309" font-size="10" fill="#123455" text-anchor="end">9</text>
+<path d="M275 312 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="341" font-size="14" fill="#123455" text-anchor="end">CLK+</text>
+<text x="272" y="333" font-size="10" fill="#123455" text-anchor="end">10</text>
+<path d="M275 336 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="365" font-size="14" fill="#123455" text-anchor="end">ShieldCLK</text>
+<text x="272" y="357" font-size="10" fill="#123455" text-anchor="end">11</text>
+<path d="M275 360 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="389" font-size="14" fill="#123455" text-anchor="end">CLK-</text>
+<text x="272" y="381" font-size="10" fill="#123455" text-anchor="end">12</text>
+<path d="M275 384 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="413" font-size="14" fill="#123455" text-anchor="end">CEC</text>
+<text x="272" y="405" font-size="10" fill="#123455" text-anchor="end">13</text>
+<path d="M275 408 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="437" font-size="14" fill="#123455" text-anchor="end">Utility</text>
+<text x="272" y="429" font-size="10" fill="#123455" text-anchor="end">14</text>
+<path d="M275 432 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="461" font-size="14" fill="#123455" text-anchor="end">SCL</text>
+<text x="272" y="453" font-size="10" fill="#123455" text-anchor="end">15</text>
+<path d="M275 456 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="485" font-size="14" fill="#123455" text-anchor="end">SDA</text>
+<text x="272" y="477" font-size="10" fill="#123455" text-anchor="end">16</text>
+<path d="M275 480 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="509" font-size="14" fill="#123455" text-anchor="end">DDC_CEC_GND</text>
+<text x="272" y="501" font-size="10" fill="#123455" text-anchor="end">17</text>
+<path d="M275 504 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="533" font-size="14" fill="#123455" text-anchor="end">+5V</text>
+<text x="272" y="525" font-size="10" fill="#123455" text-anchor="end">18</text>
+<path d="M275 528 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="557" font-size="14" fill="#123455" text-anchor="end">HPD</text>
+<text x="272" y="549" font-size="10" fill="#123455" text-anchor="end">19</text>
+<path d="M275 552 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="247" y="581" font-size="14" fill="#123455" text-anchor="end">Shell</text>
+<text x="272" y="573" font-size="10" fill="#123455" text-anchor="end">20</text>
+<path d="M275 576 H255" fill="none" stroke="#123455" stroke-width="1.6"/>
+<rect x="745" y="108" width="185" height="480" rx="6" fill="#e6f0fa" stroke="#123455"/>
+<text x="745" y="96" font-size="16" fill="#123455" text-anchor="start">J2  /  HDMI_TV</text>
+<text x="753" y="125" font-size="14" fill="#123455" text-anchor="start">D2+</text>
+<text x="728" y="117" font-size="10" fill="#123455" text-anchor="start">1</text>
+<path d="M725 120 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="149" font-size="14" fill="#123455" text-anchor="start">Shield2</text>
+<text x="728" y="141" font-size="10" fill="#123455" text-anchor="start">2</text>
+<path d="M725 144 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="173" font-size="14" fill="#123455" text-anchor="start">D2-</text>
+<text x="728" y="165" font-size="10" fill="#123455" text-anchor="start">3</text>
+<path d="M725 168 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="197" font-size="14" fill="#123455" text-anchor="start">D1+</text>
+<text x="728" y="189" font-size="10" fill="#123455" text-anchor="start">4</text>
+<path d="M725 192 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="221" font-size="14" fill="#123455" text-anchor="start">Shield1</text>
+<text x="728" y="213" font-size="10" fill="#123455" text-anchor="start">5</text>
+<path d="M725 216 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="245" font-size="14" fill="#123455" text-anchor="start">D1-</text>
+<text x="728" y="237" font-size="10" fill="#123455" text-anchor="start">6</text>
+<path d="M725 240 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="269" font-size="14" fill="#123455" text-anchor="start">D0+</text>
+<text x="728" y="261" font-size="10" fill="#123455" text-anchor="start">7</text>
+<path d="M725 264 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="293" font-size="14" fill="#123455" text-anchor="start">Shield0</text>
+<text x="728" y="285" font-size="10" fill="#123455" text-anchor="start">8</text>
+<path d="M725 288 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="317" font-size="14" fill="#123455" text-anchor="start">D0-</text>
+<text x="728" y="309" font-size="10" fill="#123455" text-anchor="start">9</text>
+<path d="M725 312 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="341" font-size="14" fill="#123455" text-anchor="start">CLK+</text>
+<text x="728" y="333" font-size="10" fill="#123455" text-anchor="start">10</text>
+<path d="M725 336 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="365" font-size="14" fill="#123455" text-anchor="start">ShieldCLK</text>
+<text x="728" y="357" font-size="10" fill="#123455" text-anchor="start">11</text>
+<path d="M725 360 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="389" font-size="14" fill="#123455" text-anchor="start">CLK-</text>
+<text x="728" y="381" font-size="10" fill="#123455" text-anchor="start">12</text>
+<path d="M725 384 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="413" font-size="14" fill="#123455" text-anchor="start">CEC</text>
+<text x="728" y="405" font-size="10" fill="#123455" text-anchor="start">13</text>
+<path d="M725 408 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="437" font-size="14" fill="#123455" text-anchor="start">Utility</text>
+<text x="728" y="429" font-size="10" fill="#123455" text-anchor="start">14</text>
+<path d="M725 432 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="461" font-size="14" fill="#123455" text-anchor="start">SCL</text>
+<text x="728" y="453" font-size="10" fill="#123455" text-anchor="start">15</text>
+<path d="M725 456 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="485" font-size="14" fill="#123455" text-anchor="start">SDA</text>
+<text x="728" y="477" font-size="10" fill="#123455" text-anchor="start">16</text>
+<path d="M725 480 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="509" font-size="14" fill="#123455" text-anchor="start">DDC_CEC_GND</text>
+<text x="728" y="501" font-size="10" fill="#123455" text-anchor="start">17</text>
+<path d="M725 504 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="533" font-size="14" fill="#123455" text-anchor="start">+5V</text>
+<text x="728" y="525" font-size="10" fill="#123455" text-anchor="start">18</text>
+<path d="M725 528 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="557" font-size="14" fill="#123455" text-anchor="start">HPD</text>
+<text x="728" y="549" font-size="10" fill="#123455" text-anchor="start">19</text>
+<path d="M725 552 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="753" y="581" font-size="14" fill="#123455" text-anchor="start">Shell</text>
+<text x="728" y="573" font-size="10" fill="#123455" text-anchor="start">20</text>
+<path d="M725 576 H745" fill="none" stroke="#123455" stroke-width="1.6"/>
+<path d="M275 120 H725" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="116" font-size="12" fill="#007668" text-anchor="start">TMDS2_P</text>
+<path d="M275 144 H725" fill="none" stroke="#657889" stroke-width="1.6"/>
+<text x="280" y="140" font-size="12" fill="#657889" text-anchor="start">GND</text>
+<path d="M275 168 H725" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="164" font-size="12" fill="#007668" text-anchor="start">TMDS2_N</text>
+<path d="M275 192 H725" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="188" font-size="12" fill="#007668" text-anchor="start">TMDS1_P</text>
+<path d="M275 216 H725" fill="none" stroke="#657889" stroke-width="1.6"/>
+<text x="280" y="212" font-size="12" fill="#657889" text-anchor="start">GND</text>
+<path d="M275 240 H725" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="236" font-size="12" fill="#007668" text-anchor="start">TMDS1_N</text>
+<path d="M275 264 H725" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="260" font-size="12" fill="#007668" text-anchor="start">TMDS0_P</text>
+<path d="M275 288 H725" fill="none" stroke="#657889" stroke-width="1.6"/>
+<text x="280" y="284" font-size="12" fill="#657889" text-anchor="start">GND</text>
+<path d="M275 312 H725" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="308" font-size="12" fill="#007668" text-anchor="start">TMDS0_N</text>
+<path d="M275 336 H725" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="332" font-size="12" fill="#007668" text-anchor="start">TMDSCLK_P</text>
+<path d="M275 360 H725" fill="none" stroke="#657889" stroke-width="1.6"/>
+<text x="280" y="356" font-size="12" fill="#657889" text-anchor="start">GND</text>
+<path d="M275 384 H725" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="380" font-size="12" fill="#007668" text-anchor="start">TMDSCLK_N</text>
+<path d="M725 408 H625" fill="none" stroke="#b74912" stroke-width="1.6"/>
+<text x="630" y="404" font-size="12" fill="#b74912" text-anchor="start">TV_CEC</text>
+<path d="M275 408 H375" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="404" font-size="12" fill="#007668" text-anchor="start">HOST_CEC</text>
+<path d="M275 432 H725" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="428" font-size="12" fill="#007668" text-anchor="start">UTILITY</text>
+<path d="M275 456 H725" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="452" font-size="12" fill="#007668" text-anchor="start">DDC_SCL</text>
+<path d="M275 480 H725" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="476" font-size="12" fill="#007668" text-anchor="start">DDC_SDA</text>
+<path d="M275 504 H725" fill="none" stroke="#657889" stroke-width="1.6"/>
+<text x="280" y="500" font-size="12" fill="#657889" text-anchor="start">GND</text>
+<path d="M275 528 H725" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="524" font-size="12" fill="#007668" text-anchor="start">HDMI_5V</text>
+<path d="M275 552 H725" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="280" y="548" font-size="12" fill="#007668" text-anchor="start">HPD</text>
+<path d="M275 576 H725" fill="none" stroke="#657889" stroke-width="1.6"/>
+<text x="280" y="572" font-size="12" fill="#657889" text-anchor="start">GND</text>
+<rect x="380" y="672" width="240" height="168" rx="6" fill="#e6f0fa" stroke="#123455"/>
+<text x="380" y="660" font-size="16" fill="#123455" text-anchor="start">U1  /  XIAO_RP2350_or_C6</text>
+<text x="388" y="689" font-size="14" fill="#123455" text-anchor="start">D0</text>
+<text x="363" y="681" font-size="10" fill="#123455" text-anchor="start">1</text>
+<path d="M360 684 H380" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="612" y="689" font-size="14" fill="#123455" text-anchor="end">5V</text>
+<text x="637" y="681" font-size="10" fill="#123455" text-anchor="end">14</text>
+<path d="M640 684 H620" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="388" y="713" font-size="14" fill="#123455" text-anchor="start">D1</text>
+<text x="363" y="705" font-size="10" fill="#123455" text-anchor="start">2</text>
+<path d="M360 708 H380" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="612" y="713" font-size="14" fill="#123455" text-anchor="end">GND</text>
+<text x="637" y="705" font-size="10" fill="#123455" text-anchor="end">13</text>
+<path d="M640 708 H620" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="388" y="737" font-size="14" fill="#123455" text-anchor="start">D2</text>
+<text x="363" y="729" font-size="10" fill="#123455" text-anchor="start">3</text>
+<path d="M360 732 H380" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="612" y="737" font-size="14" fill="#123455" text-anchor="end">3V3</text>
+<text x="637" y="729" font-size="10" fill="#123455" text-anchor="end">12</text>
+<path d="M640 732 H620" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="388" y="761" font-size="14" fill="#123455" text-anchor="start">D3</text>
+<text x="363" y="753" font-size="10" fill="#123455" text-anchor="start">4</text>
+<path d="M360 756 H380" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="612" y="761" font-size="14" fill="#123455" text-anchor="end">D10</text>
+<text x="637" y="753" font-size="10" fill="#123455" text-anchor="end">11</text>
+<path d="M640 756 H620" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="388" y="785" font-size="14" fill="#123455" text-anchor="start">D4</text>
+<text x="363" y="777" font-size="10" fill="#123455" text-anchor="start">5</text>
+<path d="M360 780 H380" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="612" y="785" font-size="14" fill="#123455" text-anchor="end">D9</text>
+<text x="637" y="777" font-size="10" fill="#123455" text-anchor="end">10</text>
+<path d="M640 780 H620" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="388" y="809" font-size="14" fill="#123455" text-anchor="start">D5</text>
+<text x="363" y="801" font-size="10" fill="#123455" text-anchor="start">6</text>
+<path d="M360 804 H380" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="612" y="809" font-size="14" fill="#123455" text-anchor="end">D8</text>
+<text x="637" y="801" font-size="10" fill="#123455" text-anchor="end">9</text>
+<path d="M640 804 H620" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="388" y="833" font-size="14" fill="#123455" text-anchor="start">D6</text>
+<text x="363" y="825" font-size="10" fill="#123455" text-anchor="start">7</text>
+<path d="M360 828 H380" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="612" y="833" font-size="14" fill="#123455" text-anchor="end">D7</text>
+<text x="637" y="825" font-size="10" fill="#123455" text-anchor="end">8</text>
+<path d="M640 828 H620" fill="none" stroke="#123455" stroke-width="1.6"/>
+<path d="M360 756 H260" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="265" y="752" font-size="12" fill="#007668" text-anchor="start">CEC_IO</text>
+<path d="M640 732 H740" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="645" y="728" font-size="12" fill="#007668" text-anchor="start">V3V3</text>
+<path d="M640 708 H740" fill="none" stroke="#657889" stroke-width="1.6"/>
+<text x="645" y="704" font-size="12" fill="#657889" text-anchor="start">GND</text>
+<text x="70" y="635" font-size="15" fill="#123455" text-anchor="start">USB-C to host   /   USB power only</text>
+<text x="690" y="778" font-size="15" fill="#123455" text-anchor="start">D3 = GPIO5 / GPIO21</text>
+<text x="690" y="805" font-size="15" fill="#123455" text-anchor="start">Unused pads open</text>
+<rect x="170" y="912" width="170" height="24" rx="6" fill="#e6f0fa" stroke="#123455"/>
+<text x="170" y="900" font-size="16" fill="#123455" text-anchor="start">R1  /  27k DNP</text>
+<text x="178" y="929" font-size="14" fill="#123455" text-anchor="start">1</text>
+<text x="153" y="921" font-size="10" fill="#123455" text-anchor="start">1</text>
+<path d="M150 924 H170" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="332" y="929" font-size="14" fill="#123455" text-anchor="end">2</text>
+<text x="357" y="921" font-size="10" fill="#123455" text-anchor="end">2</text>
+<path d="M360 924 H340" fill="none" stroke="#123455" stroke-width="1.6"/>
+<path d="M150 924 H50" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="55" y="920" font-size="12" fill="#007668" text-anchor="start">V3V3</text>
+<path d="M360 924 H460" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="365" y="920" font-size="12" fill="#007668" text-anchor="start">CEC_IO</text>
+<rect x="650" y="912" width="170" height="24" rx="6" fill="#e6f0fa" stroke="#123455"/>
+<text x="650" y="900" font-size="16" fill="#123455" text-anchor="start">R2  /  47R</text>
+<text x="658" y="929" font-size="14" fill="#123455" text-anchor="start">1</text>
+<text x="633" y="921" font-size="10" fill="#123455" text-anchor="start">1</text>
+<path d="M630 924 H650" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="812" y="929" font-size="14" fill="#123455" text-anchor="end">2</text>
+<text x="837" y="921" font-size="10" fill="#123455" text-anchor="end">2</text>
+<path d="M840 924 H820" fill="none" stroke="#123455" stroke-width="1.6"/>
+<path d="M630 924 H530" fill="none" stroke="#b74912" stroke-width="1.6"/>
+<text x="535" y="920" font-size="12" fill="#b74912" text-anchor="start">TV_CEC</text>
+<path d="M840 924 H940" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="845" y="920" font-size="12" fill="#007668" text-anchor="start">CEC_IO</text>
+<rect x="170" y="1002" width="170" height="24" rx="6" fill="#e6f0fa" stroke="#123455"/>
+<text x="170" y="990" font-size="16" fill="#123455" text-anchor="start">R3  /  0R DNP</text>
+<text x="178" y="1019" font-size="14" fill="#123455" text-anchor="start">1</text>
+<text x="153" y="1011" font-size="10" fill="#123455" text-anchor="start">1</text>
+<path d="M150 1014 H170" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="332" y="1019" font-size="14" fill="#123455" text-anchor="end">2</text>
+<text x="357" y="1011" font-size="10" fill="#123455" text-anchor="end">2</text>
+<path d="M360 1014 H340" fill="none" stroke="#123455" stroke-width="1.6"/>
+<path d="M150 1014 H50" fill="none" stroke="#007668" stroke-width="1.6"/>
+<text x="55" y="1010" font-size="12" fill="#007668" text-anchor="start">HOST_CEC</text>
+<path d="M360 1014 H460" fill="none" stroke="#b74912" stroke-width="1.6"/>
+<text x="365" y="1010" font-size="12" fill="#b74912" text-anchor="start">TV_CEC</text>
+<rect x="650" y="1002" width="170" height="24" rx="6" fill="#e6f0fa" stroke="#123455"/>
+<text x="650" y="990" font-size="16" fill="#123455" text-anchor="start">D1  /  PESD5V0S1BL</text>
+<text x="658" y="1019" font-size="14" fill="#123455" text-anchor="start">1</text>
+<text x="633" y="1011" font-size="10" fill="#123455" text-anchor="start">1</text>
+<path d="M630 1014 H650" fill="none" stroke="#123455" stroke-width="1.6"/>
+<text x="812" y="1019" font-size="14" fill="#123455" text-anchor="end">2</text>
+<text x="837" y="1011" font-size="10" fill="#123455" text-anchor="end">2</text>
+<path d="M840 1014 H820" fill="none" stroke="#123455" stroke-width="1.6"/>
+<path d="M630 1014 H530" fill="none" stroke="#b74912" stroke-width="1.6"/>
+<text x="535" y="1010" font-size="12" fill="#b74912" text-anchor="start">TV_CEC</text>
+<path d="M840 1014 H940" fill="none" stroke="#657889" stroke-width="1.6"/>
+<text x="845" y="1010" font-size="12" fill="#657889" text-anchor="start">GND</text>
+<text x="70" y="1089" font-size="15" fill="#123455" text-anchor="start">TMDS   /   100 Ω differential target     •     Shell = logical pad 20     •     Check footprints</text>
+<text x="70" y="1118" font-size="15" fill="#123455" text-anchor="start">Check CEC with USB off before use. No EDID connection to U1.</text>
+</svg>
