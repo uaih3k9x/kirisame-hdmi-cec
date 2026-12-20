@@ -2,6 +2,7 @@
 Local Z runs from the exterior print bed toward the seam in both parts."""
 import math, struct, collections, zipfile
 from itertools import product
+from pathlib import Path
 
 H = 11.2
 W = 46.5   # X: -1.25 .. 45.25
@@ -14,10 +15,20 @@ SCREWS = list(product((2.80, 41.20), (2.00, 22.00)))
 R_BORE = 1.125   # Ø2.25 mm M2 screw shaft clearance
 R_CBORE = 2.15   # Ø4.30 mm top screw head counterbore (Lid)
 R_HEX = 2.06     # 4.12 mm across-flats bottom M2 hex nut pocket (Base)
-R_TILE = 2.42    # isolated deformation boundary around each screw
+R_TILE = 2.50    # isolated deformation boundary around each screw
 
 
-def model(top, window=False):
+HEAD_DEPTH = 5.80
+NUT_DEPTH = 3.00
+NUT_SEAT = 0.80
+BRIDGE = 0.20
+# Length measured from the bearing face under the cap head.
+TIP = 16.0 - (2 * H - HEAD_DEPTH - NUT_DEPTH) - 1.60
+assert 0.6 < TIP < NUT_DEPTH - 1.60
+assert NUT_DEPTH + NUT_SEAT < 3.85  # below HDMI clearance
+
+
+def model(top, window=False, *, sample=False):
     boxes = []
     def box(x, X, y, Y, z, Z, add=True):
         boxes.append((add, x, X, y, Y, z, Z))
@@ -34,41 +45,48 @@ def model(top, window=False):
     # 44.4 x 24.4 PCB seat pocket (0.85 mm per half -> 1.70 mm across 1.60 mm PCB)
     box(-0.20, 44.20, -0.20, 24.20, H - 0.85, H, False)
 
-    # Form-fitting D-shaped HDMI & stadium-rounded USB-C openings with interlocking lips
+    # Close all four sides of each nut well and leave a continuous seat
+    # above it. Stay below the connector envelope on the TV side.
+    for sx, sy in SCREWS:
+        if not top:
+            box(sx - 3.10, sx + 3.10, sy - 2.90, sy + 2.90,
+                1.60, NUT_DEPTH + NUT_SEAT)
+        else:
+            # Extend the head support along X, clear of the HDMI body.
+            y, Y = (-0.20, 3.95) if sy < 12 else (20.05, 24.20)
+            box(sx - 3.10, sx + 3.10, y, Y, 1.60, HEAD_DEPTH + 1.00)
+
+    # Raise whole edges, including the rounded ends. HOST and USB-C
+    # share one continuous L on the base. TV rises from the lid, so
+    # return to the main seam briefly inside the TV/USB-C corner.
+    rise = 3.20
+    # Clearance is lateral only. The wall ends bear on the rebate floors.
+    lateral = 0.15
+    step = round(H - rise, 6)
+    front = 25.65
+    tv_end = front - 0.40
+    hdmi_wall = (44.25, X1) if top else (X0, -0.25)
+    box(*hdmi_wall, Y0, tv_end if top else Y1, H, H + rise)
+    box(*hdmi_wall, 4.20, 19.80, H + 0.70, H + rise, False)
     if top:
-        # Left HDMI (J1, Top): open-bottom U-slot in Lid with small top corner fillets
+        box(X0, -0.25 + lateral, Y0, Y1, step, H, False)
         box(X0, 0.50, 4.20, 19.80, 3.85, H, False)
-        # Right HDMI (J2, Bottom): interlocking downward D-bevel lip closing Base's U-slot
-        box(44.25, X1, 4.30, 19.70, H, H + 0.70, True)
-        box(44.25, X1, 4.30, 5.85, H + 0.70, H + 2.20, True)
-        box(44.25, X1, 18.15, 19.70, H + 0.70, H + 2.20, True)
-        # Front USB-C (U1, Top): inner step for XIAO overhang + stadium-rounded upper mouth
+        box(X0, X1, front - lateral, Y1, step, H, False)
         box(13.25, 31.75, 24.00, 25.55, 5.60, H, False)
         box(17.75, 27.25, 25.55, Y1, 5.60, H, False)
-        box(17.75, 19.25, 25.65, Y1, 5.60, 7.05, True)
-        box(25.75, 27.25, 25.65, Y1, 5.60, 7.05, True)
     else:
-        # Left HDMI (J1, Top): interlocking upward D-bevel lip hiding PCB & D-shoulder corners
-        box(X0, -0.25, 4.30, 19.70, H, H + 0.70, True)
-        box(X0, -0.25, 4.30, 5.85, H + 0.70, H + 2.20, True)
-        box(X0, -0.25, 18.15, 19.70, H + 0.70, H + 2.20, True)
-        # Right HDMI (J2, Bottom): open-top U-slot in Base for vertical PCB drop-in
+        box(44.25 - lateral, X1, Y0, tv_end + lateral, step, H, False)
         box(43.50, X1, 4.20, 19.80, 3.85, H, False)
-        # Front USB-C (U1, Top): interlocking upward stadium-rounded cradle lip
-        box(17.85, 27.15, 25.65, Y1, H, H + 1.75, True)
-        box(17.85, 19.15, 25.65, Y1, H + 1.75, H + 2.95, True)
-        box(25.85, 27.15, 25.65, Y1, H + 1.75, H + 2.95, True)
+        box(X0, X1, front, Y1, H, H + rise)
+        box(17.75, 27.25, front, Y1, H + 1.75, H + rise, False)
 
-    # 4 through-PCB M2 fasteners: top counterbore in Lid, deep hex nut pocket in Base
+    # Bridge the wide pocket in one direction before starting the round bore.
+    depth = HEAD_DEPTH if top else NUT_DEPTH
+    r_outer = R_CBORE if top else R_HEX
     for sx, sy in SCREWS:
-        if top:
-            box(sx - R_CBORE, sx + R_CBORE, sy - R_CBORE, sy + R_CBORE, 0, 3.00, False)
-            box(sx - R_CBORE, sx + R_CBORE, sy - R_BORE, sy + R_BORE, 3.00, 3.20, False)
-            box(sx - R_BORE, sx + R_BORE, sy - R_BORE, sy + R_BORE, 3.20, H, False)
-        else:
-            box(sx - R_HEX, sx + R_HEX, sy - R_HEX, sy + R_HEX, 0, 5.00, False)
-            box(sx - R_HEX, sx + R_HEX, sy - R_BORE, sy + R_BORE, 5.00, 5.20, False)
-            box(sx - R_BORE, sx + R_BORE, sy - R_BORE, sy + R_BORE, 5.20, H, False)
+        box(sx - r_outer, sx + r_outer, sy - r_outer, sy + r_outer, 0, depth, False)
+        box(sx - r_outer, sx + r_outer, sy - R_BORE, sy + R_BORE, depth, depth + BRIDGE, False)
+        box(sx - R_BORE, sx + R_BORE, sy - R_BORE, sy + R_BORE, depth + BRIDGE, H, False)
 
     # Optional service window shifted +1.25 mm in Y with XIAO U1
     if top and window:
@@ -89,17 +107,61 @@ def model(top, window=False):
         for i in range(4):
             box(14.50, 29.50, 7.80 + i * 2.50, 8.90 + i * 2.50, 0, 0.40, False)
 
+    # Crop the HOST corner for a quick fit test using the same geometry.
+    if sample:
+        box(7.50, X1, Y0, Y1, 0, H + rise, False)
+        box(X0, X1, 7.00, Y1, 0, H + rise, False)
+
+    def refine(axes):
+        # Sample both sides of the rounded joints on the same grid.
+        axes[0].update([-0.25, -0.10, 44.10, 44.25])
+        axes[1].update([5.70, 18.30, tv_end, tv_end + lateral, front - lateral, 25.55, front])
+        usb_radius = 1.50 if top else 1.20
+        for i in range(13):
+            inset = usb_radius * (1 - math.cos(i * math.pi / 24))
+            axes[0].update([17.75 + inset, 27.25 - inset])
+
+    def profile(x, y, z):
+        usb_radius = 1.50 if top else 1.20
+        # Raise the edges of the HDMI notch by 1.5 mm at 45 degrees.
+        # Interpolate intermediate layers without moving the split plane.
+        if hdmi_wall[0] <= x <= hdmi_wall[1] and 4.20 <= y <= 19.80:
+            if 11.90 <= z < 14.40:
+                z += max(0, abs(y - 12) - 6.30) * (14.40 - z) / 2.50
+
+        # Circular USB-C corners on both halves, clear of the XIAO step.
+        if y >= 25.65 and 17.75 <= x <= 27.25:
+            d = max(0, abs(x - 22.50) - (4.75 - usb_radius))
+            arc = usb_radius - math.sqrt(max(0, usb_radius**2 - d**2))
+            if top and 5.60 <= z < step:
+                z += arc * (step - z) / (step - 5.60)
+            elif not top and 12.95 <= z < 14.40:
+                z += arc * (14.40 - z) / 1.45
+
+        return z
+
+    verts, tri = mesh(boxes, top, refine, profile, (X0, X1, Y0, Y1),
+                      (R_BORE, R_CBORE, R_HEX, R_TILE, R_TILE))
+    if sample and not top:
+        verts = [(x, round(y - (Y1 - 7.00), 6), z) for x, y, z in verts]
+    return verts, tri
+
+
+def mesh(boxes, top, refine, profile, bounds, radii, corner=R_CORNER):
+    """Triangulate an ordered box CSG, then shape the fasteners and ports."""
+    X0, X1, Y0, Y1 = bounds
+    R_BORE, R_CBORE, R_HEX, tile_x, tile_y = radii
+    r_outer = R_CBORE if top else R_HEX
     axes = [set() for _ in range(3)]
     for _, *p in boxes:
         for n in range(3):
             axes[n].update(p[2 * n:2 * n + 2])
 
     # Refine screw tiles (including exact ±R/√3 vertices for sharp regular hexagon corners)
-    r_outer = R_CBORE if top else R_HEX
     s3 = math.sqrt(3.0)
     for a, b in SCREWS:
-        axes[0].update([round(a - R_TILE, 6), round(a + R_TILE, 6)])
-        axes[1].update([round(b - R_TILE, 6), round(b + R_TILE, 6)])
+        axes[0].update([round(a - tile_x, 6), round(a + tile_x, 6)])
+        axes[1].update([round(b - tile_y, 6), round(b + tile_y, 6)])
         for r in (R_BORE, r_outer):
             for i in range(-6, 7):
                 axes[0].add(round(a + r * i / 6, 6))
@@ -108,20 +170,15 @@ def model(top, window=False):
             for sgn in (-1, 1):
                 axes[0].add(round(a + sgn * R_HEX / s3, 6))
 
-    # Refine 2.20 mm rounded exterior corners
-    cx0, cx1 = X0 + R_CORNER, X1 - R_CORNER
-    cy0, cy1 = Y0 + R_CORNER, Y1 - R_CORNER
+    # Refine rounded exterior corners
+    cx0, cx1 = X0 + corner, X1 - corner
+    cy0, cy1 = Y0 + corner, Y1 - corner
     for a, b in product((cx0, cx1), (cy0, cy1)):
         for i in range(-8, 9):
-            axes[0].add(round(a + R_CORNER * i / 8, 6))
-            axes[1].add(round(b + R_CORNER * i / 8, 6))
+            axes[0].add(round(a + corner * i / 8, 6))
+            axes[1].add(round(b + corner * i / 8, 6))
 
-    # Refine USB-C stadium corner Z layers for smooth rounded pill arcs
-    for i in range(1, 7):
-        if top:
-            axes[2].add(round(5.60 + 1.45 * i / 6, 6))
-        else:
-            axes[2].add(round(H + 1.75 + 1.20 * i / 6, 6))
+    refine(axes)
 
     # Refine TV stand slant transition zone
     if top:
@@ -154,7 +211,10 @@ def model(top, window=False):
         for a, b in SCREWS:
             dx, dy = x - a, y - b
             u = max(abs(dx), abs(dy))
-            if 1e-9 < u < R_TILE - 1e-7:
+            if u > 1e-9 and abs(dx) < tile_x - 1e-7 and abs(dy) < tile_y - 1e-7:
+                # Stop exactly at the PCB pocket or rebate, even on a
+                # rectangular tile with a wider hexagon along X.
+                limit = u / max(abs(dx) / tile_x, abs(dy) / tile_y)
                 hyp = math.hypot(dx, dy)
                 ca, sa = dx / hyp, dy / hyp
                 rho1 = R_BORE
@@ -163,44 +223,21 @@ def model(top, window=False):
                 else:
                     h_norm = max(abs(sa), 0.5 * (s3 * abs(ca) + abs(sa)))
                     rho2 = R_HEX / h_norm
-                rho3 = R_TILE * hyp / u
+                rho3 = limit * hyp / u
                 if u <= R_BORE + 1e-7:
                     rho = (u / R_BORE) * rho1
                 elif u <= r_outer + 1e-7:
                     t = (u - R_BORE) / (r_outer - R_BORE)
                     rho = rho1 + t * (rho2 - rho1)
                 else:
-                    t = (u - r_outer) / (R_TILE - r_outer)
+                    t = (u - r_outer) / (limit - r_outer)
                     rho = rho2 + t * (rho3 - rho2)
                 x, y = a + rho * ca, b + rho * sa
                 break
 
-        # 2. 45-degree HDMI D-profile bevel on interlocking lips (z > H + 0.70)
-        if z > H + 0.70 + 1e-7 and ((not top and x < 0.0) or (top and x > 44.0)):
-            t_d = min(1.0, (z - (H + 0.70)) / 1.50)
-            if 4.30 < y <= 5.85 + 1e-7:
-                y = 4.30 + (y - 4.30) * (1.55 - 1.45 * t_d) / 1.55
-            elif 18.15 - 1e-7 <= y < 19.70:
-                y = 19.70 - (19.70 - y) * (1.55 - 1.45 * t_d) / 1.55
+        z = profile(x, y, z)
 
-        # 3. Stadium-rounded USB-C mouth arcs (smooth circular fillets on upper & lower corners)
-        if y > 25.60:
-            if top and 5.60 < z <= 7.05 + 1e-7:
-                dz = z - 5.60
-                arc_w = 1.50 - math.sqrt(max(0.0, 1.50 * 1.50 - (1.50 - dz) ** 2))
-                if 17.75 < x <= 19.25 + 1e-7:
-                    x = 17.75 + (x - 17.75) * (arc_w / 1.50)
-                elif 25.75 - 1e-7 <= x < 27.25:
-                    x = 27.25 - (27.25 - x) * (arc_w / 1.50)
-            elif not top and H + 1.75 < z <= H + 2.95 + 1e-7:
-                dz = z - (H + 1.75)
-                arc_w = 1.30 - math.sqrt(max(0.0, 1.30 * 1.30 - (1.30 - dz) ** 2))
-                if 17.85 < x <= 19.15 + 1e-7:
-                    x = 17.85 + (x - 17.85) * (arc_w / 1.30)
-                elif 25.85 - 1e-7 <= x < 27.15:
-                    x = 27.15 - (27.15 - x) * (arc_w / 1.30)
-
-        # 4. Splayed dual-leg TV stand slant inside isolated top-lid tile [32.30, 40.50] x [13.30, 16.30]
+        # 2. Splayed dual-leg TV stand slant inside isolated top-lid tile [32.30, 40.50] x [13.30, 16.30]
         if top and 32.30 < x < 40.50 and 13.30 < y < 16.30:
             sy_t = (y - 13.30) / 2.00 if y <= 15.30 else (16.30 - y) / 1.00
             if x <= 34.20:
@@ -217,7 +254,7 @@ def model(top, window=False):
                 dx_t = 1.10 * (40.50 - x) / (40.50 - 38.60)
             x += sy_t * dx_t
 
-        # 5. Clip each 2.20 mm exterior corner by radial mapping with smooth tangent to the sides
+        # 3. Clip each exterior corner by radial mapping with smooth tangent to the sides
         a = cx0 if x < cx0 else cx1 if x > cx1 else x
         b = cy0 if y < cy0 else cy1 if y > cy1 else y
         dx, dy = x - a, y - b
@@ -276,7 +313,7 @@ def export(filename, m):
     print(filename, len(tri), 'faces', round(vol / 1000, 2), 'cm3, manifold')
 
 
-def plate(path, objects):
+def plate(path, objects, spacing=55):
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources>',
@@ -288,7 +325,7 @@ def plate(path, objects):
         lines.append('</vertices><triangles>')
         lines.extend(f'<triangle v1="{x}" v2="{y}" v3="{z}"/>' for x, y, z in f)
         lines.append('</triangles></mesh></object>')
-        items.append(f'<item objectid="{n}" transform="1 0 0 0 1 0 0 0 1 {68 + (n - 1) * 55} 100 0"/>')
+        items.append(f'<item objectid="{n}" transform="1 0 0 0 1 0 0 0 1 {68 + (n - 1) * spacing} 100 0"/>')
     lines += ['</resources><build>', *items, '</build></model>']
     with zipfile.ZipFile(path + '.3mf', 'w', zipfile.ZIP_DEFLATED) as z:
         z.writestr(
@@ -302,11 +339,18 @@ def plate(path, objects):
         z.writestr('3D/3dmodel.model', ''.join(lines))
 
 
-if __name__ == '__main__':
+def generate(out):
+    out.mkdir(parents=True, exist_ok=True)
     base = model(False)
     lid = model(True)
     service = model(True, True)
     for name, m in [('Base', base), ('Lid', lid), ('Service', service)]:
-        export(name, m)
+        export(str(out / name), m)
     for name, m in [('Closed', lid), ('Window', service)]:
-        plate('A5-' + name, [('Base', base), (name, m)])
+        plate(str(out / ('A5-' + name)), [('Base', base), (name, m)])
+    plate(str(out / 'A5-Fit'), [('Base corner', model(False, sample=True)),
+                     ('Lid corner', model(True, sample=True))], spacing=15)
+
+
+if __name__ == '__main__':
+    generate(Path(__file__).parent / 'generated' / 'fdm')
