@@ -10,7 +10,15 @@
 
 XIAO RP2350 和 ESP32-C6 二选一，固件刷 [mkopec/impulse-cec](https://github.com/mkopec/impulse-cec)。
 
-A5，44 × 24 mm，四层。4K60 HDR 和外壳都还等实物验证。
+A5，44 × 24 mm，四层。已完成实板焊接，使用 HDMI 2.0 线材测试。
+
+| 测试项目 | 实测结果 |
+| --- | --- |
+| 4K 60 Hz 视频直通 | 正常 |
+| 4K 60 Hz HDR 视频直通 | 正常 |
+| HDMI-CEC | 正常 |
+
+外壳待实物试装。
 
 [嘉立创 EDA 工程](hardware/Kirisame-A5.epro2) · [原理图](hardware/A5.svg) · [打板和贴片](assembly/) · [打印外壳](enclosure/)
 
