@@ -38,6 +38,25 @@ def surfaces(mesh, flip_y):
     return heights
 
 
+def check_arm_sections(mesh):
+    # The highest-surface raster cannot see the stops underneath the arms.
+    # Inspect both faces of every air gap on the exported mesh instead.
+    points = {(round(float(v.get('x')) - 1.8, 5),
+               round(27.55 - float(v.get('y')), 5),
+               round(float(v.get('z')), 5)) for v in mesh.find('{*}vertices')}
+    for y in (0.35, 2.75, 21.25, 23.65):
+        for mirror in (False, True):
+            def levels(x):
+                u = round(44 - x if mirror else x, 5)
+                return sorted(z for a, b, z in points if a == u and b == y)
+            for x in (7.5, 8.2, 9.1):
+                heights = levels(x)
+                assert 7.6 in heights and 9.05 in heights, (x, y, heights)
+                assert not any(7.6 < z < 9.05 for z in heights)
+            assert 7.55 in levels(21.2) and 9.05 in levels(19.7)
+            assert 11.9 in levels(8.2) and 10.35 in levels(9.1)
+
+
 def check_pa12_seats(mesh, lid):
     # Reverse Z to measure the first surface reached from the exterior.
     for vertex in mesh.find('{*}vertices'):
@@ -73,6 +92,21 @@ def check(path, width, depth, height, hdmi, usb):
         expect(x, depth - 0.5)
     expect(24, 1, usb)
     if path.name.startswith('A5-PA12-'):
+        # Sample in the assembled frame (base Y runs opposite to board Y).
+        # Only the four flexible tips may enter the nominal PCB envelope.
+        for (i, j), z in bottom.items():
+            x, y = i/SCALE - 1.8, 27.55 - j/SCALE
+            if 0 <= x <= 44 and 0 <= y <= 24:
+                assert top.get((i, j), 0) <= 10.4 + 1e-6, (x, y)
+                if z > 11.2 + 1e-6:
+                    assert abs(min(x, 44-x) - 8.2) <= 0.701, (x, y)
+                    assert 0.349 <= min(y, 24-y) <= 2.751, (x, y)
+                    assert z <= 11.9 + 1e-6
+        for x in (10, 37.6):
+            for y in (5.1, 26):
+                expect(x, y, 0.90)  # 1.60 mm PCB deflects tip by 0.70 mm
+                assert abs(top[round(x*SCALE), round(y*SCALE)] - 10.4) < 1e-6
+        check_arm_sections(base)
         check_pa12_seats(base, False)
         check_pa12_seats(lid, True)
         # HOST opening must extend through the post area, not just the wall.
